@@ -67,7 +67,7 @@ h1{font:800 clamp(30px,7vw,42px)/1.05 'Baloo 2',sans-serif;margin:8px 0 6px;text
 .chip.hot{background:var(--saffron);color:#24140a;border-color:transparent}
 .frame{padding:9px;border-radius:22px;box-shadow:0 16px 34px rgba(20,8,14,.35);background:var(--stripe)}
 .panel{position:relative;background:var(--velvet);border-radius:15px;overflow:hidden}
-canvas{display:block;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ov{position:absolute;inset:0;display:none;place-items:center;padding:16px;background:rgba(14,9,12,.8);backdrop-filter:blur(3px)}
 .ov.on{display:grid}
 .box{width:min(100%,340px);display:grid;gap:10px;padding:22px 20px;border-radius:18px;background:var(--card);color:var(--ink);text-align:center}

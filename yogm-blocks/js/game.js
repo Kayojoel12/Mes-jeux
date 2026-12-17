@@ -206,6 +206,12 @@
     drag = { i, touch: e.pointerType !== 'mouse' };
     move(x, y);
   });
+  /* Mobile : le doigt posé sur une pièce la déplace ; ailleurs, il fait défiler la page. */
+  cv.addEventListener('touchstart', e => {
+    if (!S || S.over || YB.app.blocked() || e.touches.length !== 1) return;
+    const b = cv.getBoundingClientRect(), t = e.touches[0], x = t.clientX - b.left, y = t.clientY - b.top;
+    if (y >= G.ty - G.pad && S.tray[Math.min(2, Math.floor(x / G.sw))]) e.preventDefault();
+  }, { passive: false });
   cv.addEventListener('pointermove', e => { if (drag) { const { x, y } = pos(e); move(x, y); } });
   cv.addEventListener('pointerup', () => { if (!drag) return; const d = drag; drag = null; if (d.ok) commit(d.i, d.r, d.c); else req(); });
   cv.addEventListener('pointercancel', () => { drag = null; req(); });
