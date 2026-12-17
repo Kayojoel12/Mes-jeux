@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brick Game rétro</title>
+<meta name="claude:search" content="Une console Brick Game rétro jouable dans le navigateur, dessinée comme la petite console LCD bleue 9999 en 1 des vendeurs de jouets. Cinq jeux : blocs qui tombent, bataille de tanks, course de voitures, serpent et tir sur briques, au doigt ou au clavier. Écran LCD à gros pixels sur fond jaune d'étal de jouets, records gardés dans le navigateur.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;800;900&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE: joyeux, nostalgique, jouet du marché
+   IDEA: la console Brick Game 9999 en 1 en plastique bleu ciel
+   PICTURE: la console elle-même, jouable, en grand
+   COLOUR and TYPE: jaune d'étal, bleu plastique, LCD vert-gris ; Nunito 900 + VT323
+   LAYOUT: titre, console, fiches des 5 jeux et commandes */
+:root{color-scheme:light dark;--bg:light-dark(#ffc83a,#15202b);--ink:light-dark(#1f1a0e,#f3efe2);--soft:light-dark(#fff3cc,#1f2d3b);--line:light-dark(#d99d12,#2c3d4f);--lcd:#9fae86;--px:#1b2214;--off:rgba(27,34,20,.09)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+button:focus-visible{outline:3px solid #0d4f73;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{max-width:1240px;margin:auto;padding-bottom:0!important}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 10px;font-weight:900;text-wrap:balance}
+header p{margin:0;max-width:62ch;font-size:17px}
+@media(max-width:899px){header{padding:10px 16px 0!important}header h1{font-size:24px;margin:0;text-align:center}header p{display:none}}
+</style>
+<header class="band"><h1>Brick Game rétro</h1>
+<p>Les jeux de la petite console à piles du vendeur de jouets : les blocs qui tombent, les tanks qui se tirent dessus, la course de voitures, le serpent et le tir sur briques. Joue au doigt sur les boutons, ou au clavier.</p></header>
+
+<style>
+main{display:grid;gap:clamp(20px,4vw,56px);max-width:1240px;margin:auto}
+@media(min-width:900px){main{grid-template-columns:auto minmax(0,1fr);align-items:start}}
+.stage{display:grid;place-items:center}
+@media(max-width:899px){main.band{padding:8px 12px 28px}.stage{min-height:calc(100svh - var(--hh,56px) - 8px)}}
+.dev{--s:16px;font-size:var(--s);width:24.375em;max-width:100%;padding:1.25em 1em 1.5em;border-radius:1.75em 1.75em 1.75em 4em;background:linear-gradient(165deg,#b9e8f8,#7ccbea 40%,#56acd6);box-shadow:inset 0 .2em 0 #ffffffaa,inset -.4em -.5em 0 #0000001a,0 1.6em 2.5em -.9em #0008;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.bez{background:#33414e;border-radius:.75em .75em .75em 2.1em;padding:.75em .75em 1em;box-shadow:inset 0 2px 0 #ffffff22}
+.lcd{background:var(--lcd);display:flex;gap:.5em;padding:.5em;border-radius:4px;box-shadow:inset 0 2px 8px #0006}
+#scr{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:.125em}
+#scr i,#nx i{display:block;aspect-ratio:1;border:.125em solid var(--off);background:var(--off);box-shadow:inset 0 0 0 .125em var(--lcd)}
+#scr i.on,#nx i.on{border-color:var(--px);background:var(--px)}
+.side{width:4.25em;display:flex;flex-direction:column;font:1.125em/1 VT323,monospace;color:var(--px)}
+.side b{font-weight:400;opacity:.65;margin-top:.4em}.side b:first-child{margin-top:0}
+.side span{font-size:1.333em;white-space:nowrap}
+#nx{display:grid;grid-template-columns:repeat(4,1fr);gap:.1em;width:2.9em;margin-top:.25em}
+#st{margin-top:auto;font-size:1.05em;line-height:1.05;white-space:pre-line}
+.top{display:flex;justify-content:space-between;margin:.9em 0 .6em}
+.top div{display:flex;gap:.125em}
+.sb{font:800 .8125em Nunito,sans-serif;width:4.6em;height:3.54em;border:0;background:none;padding:0;color:#124a66;display:flex;flex-direction:column;align-items:center;gap:.38em;cursor:pointer}
+.sb::before{content:"";width:3.54em;height:1.385em;border-radius:.7em;background:#eef7fa;box-shadow:0 .23em 0 #2f7ea6}
+.sb.dn::before{transform:translateY(.15em);box-shadow:0 .08em 0 #2f7ea6}
+.pad{display:flex;justify-content:space-between;align-items:center;gap:.5em}
+.dp{display:grid;grid-template-columns:repeat(3,3.125em);grid-template-rows:repeat(3,3.125em)}
+.k{border:0;border-radius:.75em;background:#eef7fa;box-shadow:0 .25em 0 #2f7ea6;cursor:pointer;display:grid;place-items:center;padding:0}
+.k.dn{transform:translateY(.19em);box-shadow:0 .06em 0 #2f7ea6}
+.dp .k::before{content:"";border:.5em solid transparent}
+.k[data-k=U]{grid-area:1/2}.k[data-k=U]::before{border-bottom-color:#86b4ca;margin-top:-.5em}
+.k[data-k=D]{grid-area:3/2}.k[data-k=D]::before{border-top-color:#86b4ca;margin-bottom:-.5em}
+.k[data-k=L]{grid-area:2/1}.k[data-k=L]::before{border-right-color:#86b4ca;margin-left:-.5em}
+.k[data-k=R]{grid-area:2/3}.k[data-k=R]::before{border-left-color:#86b4ca;margin-right:-.5em}
+.big{width:5.75em;height:5.75em;border-radius:1.25em;margin-right:.25em}
+.big span{display:block;width:3.875em;height:3.875em;border-radius:.75em;background:#e2eff4;box-shadow:inset 0 2px 4px #0002}
+</style>
+<main class="band">
+<div class="stage"><div class="dev" id="dev">
+  <div class="bez"><div class="lcd">
+    <div id="scr"></div>
+    <div class="side"><b>Score</b><span id="sc">0</span><b>Record</b><span id="hi">0</span><b>Suivant</b><div id="nx"></div><b>Niveau</b><span id="lv">1</span><b>Vies</b><span id="lf">–</span><span id="st"></span></div>
+  </div></div>
+  <div class="top">
+    <div><button class="sb" data-k="M">Jeu</button><button class="sb" data-k="Z" id="snd">Son</button></div>
+    <div><button class="sb" data-k="X">Reset</button><button class="sb" data-k="S">Start</button></div>
+  </div>
+  <div class="pad">
+    <div class="dp"><button class="k" data-k="U" aria-label="Haut"></button><button class="k" data-k="L" aria-label="Gauche"></button><button class="k" data-k="R" aria-label="Droite"></button><button class="k" data-k="D" aria-label="Bas"></button></div>
+    <button class="k big" data-k="A" aria-label="Gros bouton : tourner ou tirer"><span></span></button>
+  </div>
+</div></div>
+
+<style>
+.guide h2{font-size:24px;line-height:1.1;margin:0 0 12px;font-weight:900}
+.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));margin-bottom:32px}
+.card{display:flex;gap:14px;align-items:center;text-align:left;border:0;border-radius:14px;padding:12px 14px;background:var(--soft);color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 3px 0 var(--line);transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card.cur{box-shadow:0 0 0 3px #2f7ea6,0 3px 0 var(--line)}
+.mini{flex:none;width:66px;padding:5px;background:var(--lcd);border-radius:5px;display:grid;grid-template-columns:repeat(10,1fr);gap:1px}
+.mini i{display:block;aspect-ratio:1;background:var(--off)}.mini i.on{background:var(--px)}
+.card b{display:block;font-size:17px;font-weight:900}
+.card small{display:block;font-size:14px;line-height:1.35;opacity:.85}
+.card em{display:block;font-style:normal;font-size:13px;font-weight:800;margin-top:4px;opacity:.75}
+.keys{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0 0 20px;max-width:640px}
+.keys dt{font-weight:800;white-space:nowrap}.keys dd{margin:0}
+.note{font-size:14px;opacity:.8;margin:0}
+.guide summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 18px;border-radius:14px;background:var(--soft);box-shadow:0 3px 0 var(--line);font-weight:900;font-size:17px}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"";width:10px;height:10px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.guide[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+.guide .in{padding-top:20px}
+</style>
+<details class="guide" id="more">
+  <summary>Les 5 jeux et les commandes</summary>
+  <div class="in">
+  <h2>Les 5 jeux</h2>
+  <div class="list" id="list"></div>
+  <h2>Commandes</h2>
+  <dl class="keys">
+    <dt>Jeu</dt><dd>Revenir au menu ou passer au jeu suivant. Au menu, gauche / droite choisit le jeu, haut / bas règle le niveau de départ.</dd>
+    <dt>Start</dt><dd>Lancer la partie, puis pause.</dd>
+    <dt>Gros bouton</dt><dd>Tourner la pièce (Blocs), tirer (Tanks, Tir), foncer (Serpent).</dd>
+    <dt>Clavier</dt><dd>Flèches, Espace = gros bouton, Entrée = Start, M = Jeu, S = son, R = reset.</dd>
+  </dl>
+  <p class="note">Les records restent enregistrés dans ce navigateur.</p>
+  </div>
+</details>
+</main>
+
+<script>
+{
+const W=10,H=20,$=id=>document.getElementById(id),rnd=n=>Math.random()*n|0;
+const scr=$('scr'),nx=$('nx');
+for(let i=0;i<W*H;i++)scr.appendChild(document.createElement('i'));
+for(let i=0;i<16;i++)nx.appendChild(document.createElement('i'));
+const cells=[...scr.children],ncells=[...nx.children];
+const G=new Uint8Array(W*H),N=new Uint8Array(16);
+const px=(x,y)=>{if(x>=0&&x<W&&y>=0&&y<H)G[y*W+x]=1};
+const shape=(rows,x,y)=>rows.forEach((r,ry)=>[...r].forEach((c,rx)=>{if(c=='#'||c===1)px(x+rx,y+ry)}));
+
+let snd=true,ac=null;
+function beep(f=440,d=.05,type='square'){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+let HI={};try{HI=JSON.parse(localStorage.getItem('brick-hi'))||{}}catch(e){}
+const saveHi=()=>{try{localStorage.setItem('brick-hi',JSON.stringify(HI))}catch(e){}};
+
+let mode='menu',gi=0,startLvl=1,score=0,lvl=1,lives=0,acc=0,last=0,overT=0;
+const held={},tm={};
+const setL=n=>{lvl=Math.min(9,startLvl+n)};
+
+/* ---- Blocs ---- */
+const SH=[['####'],['##','##'],['.#.','###'],['.##','##.'],['##.','.##'],['#..','###'],['..#','###']].map(s=>s.map(r=>[...r].map(c=>c=='#'?1:0)));
+const rot=m=>m[0].map((_,i)=>m.map(r=>r[i]).reverse());
+const B={name:'Blocs',rep:'LRD',desc:'Range les pièces qui tombent et complète des lignes pour les faire disparaître.',ctl:'Gauche / droite, gros bouton tourne, bas accélère, haut lâche',
+icon:['....##....','....##....','..........','##.####.##','##########','###.######','##########','##########'],
+init(){this.b=Array.from({length:H},()=>Array(W).fill(0));this.lines=0;this.nx=rnd(7);this.spawn()},
+spawn(){this.m=SH[this.nx];this.nx=rnd(7);this.x=(W-this.m[0].length)>>1;this.y=0;if(this.hit(this.m,this.x,this.y))gameOver()},
+hit(m,x,y){for(let r=0;r<m.length;r++)for(let c=0;c<m[r].length;c++)if(m[r][c]){const X=x+c,Y=y+r;if(X<0||X>=W||Y>=H||(Y>=0&&this.b[Y][X]))return true}return false},
+drop(){if(!this.hit(this.m,this.x,this.y+1)){this.y++;return true}this.lock();return false},
+lock(){this.m.forEach((r,ry)=>r.forEach((v,rx)=>{if(v&&this.y+ry>=0)this.b[this.y+ry][this.x+rx]=1}));
+ this.b=this.b.filter(r=>r.some(v=>!v));const n=H-this.b.length;while(this.b.length<H)this.b.unshift(Array(W).fill(0));
+ if(n){score+=[0,100,300,500,800][n]*lvl;this.lines+=n;setL(this.lines/10|0);beep(880,.12)}else beep(200,.03);this.spawn()},
+speed(){return 850-lvl*80},step(){this.drop()},
+key(k){const m=this.m;if(k=='L'&&!this.hit(m,this.x-1,this.y))this.x--;if(k=='R'&&!this.hit(m,this.x+1,this.y))this.x++;
+ if(k=='D'&&this.drop())score+=1;
+ if(k=='U'){while(!this.hit(m,this.x,this.y+1)){this.y++;score+=2}this.lock()}
+ if(k=='A'){const r=rot(m);for(const dx of[0,-1,1,-2,2])if(!this.hit(r,this.x+dx,this.y)){this.m=r;this.x+=dx;beep(520,.02);break}}},
+draw(){for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(this.b[y][x])px(x,y);shape(this.m,this.x,this.y);
+ SH[this.nx].forEach((r,ry)=>r.forEach((v,rx)=>{if(v)N[(ry+1)*4+rx]=1}))}};
+
+/* ---- Tanks ---- */
+const TP={U:['.#.','###','#.#'],D:['#.#','###','.#.'],L:['.##','##.','.##'],R:['##.','.##','##.']};
+const DV={U:[0,-1],D:[0,1],L:[-1,0],R:[1,0]};
+const T={name:'Tanks',rep:'LRUD',desc:'Ton tank est en bas, les tanks ennemis arrivent par le haut. Tire avant d\'être touché.',ctl:'Flèches pour rouler, gros bouton pour tirer, 3 vies',
+icon:['.#.#......','.###......','..#.......','..........','....#.....','....#.....','...###....','...#.#....'],
+init(){this.p={x:4,y:17,d:'U'};this.e=[];this.bl=[];this.t=0;this.k=0;this.flush=false;lives=3},
+free(t,x,y){if(x<0||y<0||x>W-3||y>H-3)return false;for(const o of[this.p,...this.e])if(o!==t&&Math.abs(o.x-x)<3&&Math.abs(o.y-y)<3)return false;return true},
+hitAt(b){if(b.x<0||b.x>=W||b.y<0||b.y>=H)return true;const inT=t=>b.x>=t.x&&b.x<t.x+3&&b.y>=t.y&&b.y<t.y+3;
+ if(b.own=='p'){const i=this.e.findIndex(inT);if(i>=0){this.e.splice(i,1);score+=100;this.k++;setL(this.k/8|0);beep(660,.1);return true}}
+ else{if(inT(this.p)){this.hurt();return true}if(this.e.some(inT))return true}return false},
+hurt(){lives--;beep(110,.35,'sawtooth');this.bl=[];this.flush=true;if(lives<=0)return gameOver();this.p={x:4,y:17,d:'U'};this.e=this.e.filter(t=>t.y<14)},
+fire(t,own){const[dx,dy]=DV[t.d];const b={x:t.x+1+dx*2,y:t.y+1+dy*2,dx,dy,own};beep(own=='p'?900:300,.03);if(!this.hitAt(b))this.bl.push(b)},
+speed(){return 60},
+step(){this.t++;const nb=this.bl.filter(b=>{b.x+=b.dx;b.y+=b.dy;return!this.hitAt(b)});if(this.flush)this.flush=false;else this.bl=nb;
+ if(mode!='play')return;
+ if(this.e.length<Math.min(4,2+(lvl>>1))&&this.t%22==0){const s=[[0,0],[7,0],[3,0]][rnd(3)];if(this.free(null,s[0],s[1]))this.e.push({x:s[0],y:s[1],d:'D'})}
+ if(this.t%Math.max(3,11-lvl))return;
+ const eb=()=>this.bl.filter(b=>b.own=='e').length;
+ for(const t of this.e){if(mode!='play')return;const al=Math.abs(t.x-this.p.x)<=1;
+  if(al&&Math.random()<.5)t.d=this.p.y>t.y?'D':'U';else if(Math.random()<.2)t.d='UDLR'[rnd(4)];
+  const[dx,dy]=DV[t.d];if(this.free(t,t.x+dx,t.y+dy)){t.x+=dx;t.y+=dy}else t.d='UDLR'[rnd(4)];
+  if(eb()<3&&Math.random()<(al?.3:.08)+lvl*.01)this.fire(t,'e')}},
+key(k){const p=this.p;if(DV[k]){p.d=k;const[dx,dy]=DV[k];if(this.free(p,p.x+dx,p.y+dy)){p.x+=dx;p.y+=dy}}
+ if(k=='A'&&this.bl.filter(b=>b.own=='p').length<2)this.fire(p,'p')},
+draw(){shape(TP[this.p.d],this.p.x,this.p.y);for(const t of this.e)shape(TP[t.d],t.x,t.y);for(const b of this.bl)px(b.x,b.y)}};
+
+/* ---- Course ---- */
+const CAR=['.#.','###','.#.','#.#'];
+const C={name:'Course',rep:'',desc:'Change de voie pour éviter les voitures qui descendent. Ça va de plus en plus vite.',ctl:'Gauche / droite pour changer de voie, haut pour accélérer',
+icon:['#.....#..#','#....###.#','......#...','#....#.#.#','#.#......#','.###......','#.#......#','##.#.....#'],
+init(){this.lane=0;this.cars=[];this.off=0;this.pass=0;this.crash=0;lives=3},
+speed(){return this.crash?50:held.U?45:Math.max(50,150-lvl*12)},
+step(){if(this.crash){this.crash--;if(!this.crash){if(lives<=0)return gameOver();this.cars=[]}return}
+ this.off++;for(const c of this.cars)c.y++;
+ this.cars=this.cars.filter(c=>{if(c.y>H){score+=10;this.pass++;setL(this.pass/15|0);return false}return true});
+ const top=Math.min(99,...this.cars.map(c=>c.y));if(top>=7&&Math.random()<.5)this.cars.push({lane:rnd(2),y:-4});
+ for(const c of this.cars)if(c.lane==this.lane&&c.y>12&&c.y<20){lives--;this.crash=24;beep(110,.4,'sawtooth');break}},
+key(k){if(this.crash)return;if(k=='L'&&this.lane){this.lane=0;beep(520,.03)}if(k=='R'&&!this.lane){this.lane=1;beep(520,.03)}},
+draw(){for(let y=0;y<H;y++)if(((y-this.off)%4+4)%4!=3){px(0,y);px(9,y)}
+ for(const c of this.cars)shape(CAR,c.lane?5:2,c.y);if(!this.crash||this.crash%4<2)shape(CAR,this.lane?5:2,16)}};
+
+/* ---- Serpent ---- */
+const DIRS={U:[0,-1],D:[0,1],L:[-1,0],R:[1,0]};
+const S={name:'Serpent',rep:'',desc:'Mange les points qui clignotent sans toucher les murs ni ta propre queue.',ctl:'Flèches pour diriger, gros bouton maintenu pour foncer',
+icon:['..........','.######...','.#....#...','.#....#.#.','.#........','.####.....','....#.....','..........'],
+init(){this.s=[{x:4,y:12},{x:4,y:13},{x:4,y:14}];this.d=[0,-1];this.nd=[0,-1];this.eaten=0;this.food()},
+food(){do{this.f={x:rnd(W),y:rnd(H)}}while(this.s.some(p=>p.x==this.f.x&&p.y==this.f.y))},
+speed(){return held.A?60:Math.max(70,270-lvl*22)},
+step(){this.d=this.nd;const h={x:this.s[0].x+this.d[0],y:this.s[0].y+this.d[1]};
+ if(h.x<0||h.x>=W||h.y<0||h.y>=H||this.s.slice(0,-1).some(p=>p.x==h.x&&p.y==h.y))return gameOver();
+ this.s.unshift(h);if(h.x==this.f.x&&h.y==this.f.y){score+=10*lvl;this.eaten++;setL(this.eaten/6|0);beep(880,.06);this.food()}else this.s.pop()},
+key(k){const m=DIRS[k];if(m&&(m[0]!=-this.d[0]||m[1]!=-this.d[1]))this.nd=m},
+draw(){for(const p of this.s)px(p.x,p.y);if(Date.now()%400<230)px(this.f.x,this.f.y)}};
+
+/* ---- Tir ---- */
+const F={name:'Tir',rep:'LRA',desc:'Un mur de briques descend petit à petit. Tire dedans avant qu\'il touche ton canon.',ctl:'Gauche / droite pour bouger, gros bouton pour tirer',
+icon:['##.###.###','#.###.##.#','.##.#.##..','....#.....','..........','....#.....','....#.....','...###....'],
+init(){this.b=Array.from({length:H},()=>Array(W).fill(0));for(let y=0;y<4;y++)this.row(y);this.x=4;this.sh=[];this.t=0;this.n=0},
+row(y){this.b[y]=Array.from({length:W},()=>Math.random()<.7?1:0)},
+hitS(s){if(s.y<0)return true;if(this.b[s.y][s.x]){this.b[s.y][s.x]=0;score+=10;this.n++;setL(this.n/40|0);beep(700,.03);return true}return false},
+speed(){return 50},
+step(){this.t++;this.sh=this.sh.filter(s=>{s.y--;return!this.hitS(s)});
+ if(this.b.every(r=>r.every(v=>!v))){score+=500;beep(990,.2);for(let y=0;y<3;y++)this.row(y)}
+ if(this.t%Math.max(30,150-lvl*13)==0){this.b.pop();this.b.unshift(Array(W).fill(0));this.row(0);if(this.b[18].some(v=>v)||this.b[17][this.x])gameOver()}},
+key(k){if(k=='L'&&this.x>0)this.x--;if(k=='R'&&this.x<W-1)this.x++;
+ if((k=='A'||k=='U')&&this.sh.length<3){const s={x:this.x,y:17};beep(900,.02);if(!this.hitS(s))this.sh.push(s)}},
+draw(){for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(this.b[y][x])px(x,y);px(this.x,18);px(this.x-1,19);px(this.x,19);px(this.x+1,19);for(const s of this.sh)px(s.x,s.y)}};
+
+const games=[B,T,C,S,F];
+const DIG=[['.#.','##.','.#.','.#.','###'],['###','..#','###','#..','###'],['###','..#','###','..#','###'],['#.#','#.#','###','..#','..#'],['###','#..','###','..#','###']];
+
+function start(){score=0;lvl=startLvl;lives=0;acc=0;mode='play';games[gi].init();beep(660,.08)}
+function gameOver(){if(mode!='play')return;mode='end';overT=0;acc=0;beep(196,.6,'triangle');const k=games[gi].name;if(score>(HI[k]||0)){HI[k]=score;saveHi()}}
+function drawMenu(hide){DIG[gi].forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='#'){const X=2+x*2,Y=1+y*2;px(X,Y);px(X+1,Y);px(X,Y+1);px(X+1,Y+1)}}));if(!hide)shape(games[gi].icon,0,12)}
+
+function press(k){
+ if(k=='Z'){snd=!snd;$('snd').textContent=snd?'Son':'Muet';beep(600,.05);return}
+ if(k=='M'){if(mode=='menu')gi=(gi+1)%5;mode='menu';beep(440,.03);return}
+ if(k=='X'){start();return}
+ if(mode=='menu'){if(k=='L')gi=(gi+4)%5;if(k=='R')gi=(gi+1)%5;if(k=='U')startLvl=Math.min(9,startLvl+1);if(k=='D')startLvl=Math.max(1,startLvl-1);
+  if(k=='A'||k=='S')start();else beep(440,.03);return}
+ if(mode=='over'){if(k=='A'||k=='S')start();if(k=='L'||k=='R'){mode='menu';press(k)}return}
+ if(mode=='end')return;
+ if(k=='S'){mode=mode=='play'?'pause':'play';beep(500,.04);return}
+ if(mode=='play')games[gi].key(k)}
+
+function hold(k){held[k]=true;press(k);clearTimeout(tm[k]);
+ tm[k]=setTimeout(function rep(){if(held[k]&&mode=='play'&&games[gi].rep.includes(k)){press(k);tm[k]=setTimeout(rep,80)}},190)}
+function release(k){held[k]=false;clearTimeout(tm[k])}
+
+document.querySelectorAll('.dev [data-k]').forEach(b=>{const k=b.dataset.k;
+ b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('dn');hold(k)});
+ for(const ev of['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,()=>{b.classList.remove('dn');release(k)});
+ b.addEventListener('contextmenu',e=>e.preventDefault())});
+
+const KM={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D',' ':'A',x:'A',Enter:'S',p:'S',m:'M',s:'Z',r:'X'};
+const btn=k=>document.querySelector('.dev [data-k="'+k+'"]');
+addEventListener('keydown',e=>{const k=KM[e.key]||KM[e.key.toLowerCase()];if(!k||e.target.closest('.list'))return;e.preventDefault();if(e.repeat)return;btn(k)?.classList.add('dn');hold(k)});
+addEventListener('keyup',e=>{const k=KM[e.key]||KM[(e.key||'').toLowerCase()];if(!k)return;btn(k)?.classList.remove('dn');release(k)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode=='play')mode='pause'});
+
+if(innerWidth>=900)$('more').open=true;
+const list=$('list');
+list.innerHTML=games.map((g,i)=>`<button class="card" data-i="${i}"><span class="mini">${g.icon.join('').split('').map(c=>`<i${c=='#'?' class="on"':''}></i>`).join('')}</span><span><b>${i+1}. ${g.name}</b><small>${g.desc}</small><em>${g.ctl}</em></span></button>`).join('');
+const cards=[...list.children];
+list.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;gi=+c.dataset.i;start();if(innerWidth<900){$('more').open=false;$('dev').scrollIntoView({behavior:'smooth',block:'center'})}});
+
+const put=(id,v)=>{const e=$(id);v=String(v);if(e.textContent!==v)e.textContent=v};
+let shownGi=-1;
+function render(){G.fill(0);N.fill(0);const g=games[gi];
+ if(mode=='menu')drawMenu(Date.now()%900<200);
+ else if(mode=='over')drawMenu(Date.now()%800<400);
+ else{g.draw();if(mode=='end'){const a=overT<=H?H-overT:overT-H;for(let y=a;y<H;y++)for(let x=0;x<W;x++)px(x,y)}}
+ for(let i=0;i<W*H;i++){const c=G[i]?'on':'';if(cells[i].className!==c)cells[i].className=c}
+ for(let i=0;i<16;i++){const c=N[i]?'on':'';if(ncells[i].className!==c)ncells[i].className=c}
+ put('sc',score);put('hi',HI[g.name]||0);put('lv',mode=='menu'?startLvl:lvl);put('lf',lives&&mode!='menu'?lives:'–');
+ put('st',mode=='menu'?g.name+'\nStart':mode=='pause'?'Pause':mode=='over'||mode=='end'?'Fin !\nStart':g.name);
+ if(shownGi!==gi){cards.forEach((c,i)=>c.classList.toggle('cur',i==gi));shownGi=gi}}
+
+function frame(t){requestAnimationFrame(frame);const dt=Math.max(0,Math.min(200,t-(last||t)));last=t;
+ if(mode=='play'){acc+=dt;const g=games[gi];let sp=g.speed();while(acc>=sp&&mode=='play'){acc-=sp;g.step();sp=g.speed()}}
+ else if(mode=='end'){acc+=dt;while(acc>=28){acc-=28;overT++}if(overT>=2*H)mode='over'}
+ render()}
+requestAnimationFrame(frame);
+const dev=$('dev'),hd=document.querySelector('header');
+function fit(){dev.style.setProperty('--s','16px');dev.style.maxWidth='none';const hh=hd.offsetHeight;document.documentElement.style.setProperty('--hh',hh+'px');
+ const mob=innerWidth<900,aw=document.documentElement.clientWidth-(mob?24:48),ah=innerHeight-(mob?hh+20:40);
+ const sc=Math.max(.55,Math.min(1.15,aw/dev.offsetWidth,ah/dev.offsetHeight));dev.style.maxWidth='';dev.style.setProperty('--s',(16*sc).toFixed(2)+'px')}
+fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+}
+</script>
+</body></html>

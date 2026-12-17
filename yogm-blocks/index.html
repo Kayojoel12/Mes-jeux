@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yog'm Blocks</title>
+<meta name="claude:search" content="Yog'm Blocks is a block puzzle game on an 8 by 8 grid: players pick a name, drag pieces to fill and clear rows and columns, and share their score. It is dressed in Cameroonian cloth patterns (embroidered toghu, indigo ndop, beads), in French and English, with free play, a daily challenge, a 30-level adventure, trophies and a leaderboard. Similar to block placement puzzles such as 1010 or Woodoku.">
+<meta name="theme-color" content="#1c2757">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="ndop"><div class="top">
+  <button class="brand" id="toHome" type="button"><span class="logo">Yog'm Blocks</span><span class="tag" data-t="tag"></span></button>
+  <div class="tools"><button class="ghost" id="snd" type="button"></button><button class="ghost" id="vib" type="button"></button><button class="ghost" id="lng" type="button"></button></div>
+</div></header>
+
+<main>
+  <section class="screen" id="welcome" hidden>
+    <div class="wrap">
+      <h1 data-t="wTitle"></h1>
+      <p class="lead" data-t="wLead"></p>
+      <form id="wform" novalidate>
+        <label for="wname" data-t="wLabel"></label>
+        <input id="wname" maxlength="32" autocomplete="nickname" autocapitalize="words" spellcheck="false" required>
+        <p id="werr" class="err" aria-live="polite"></p>
+        <div id="wsug"></div>
+        <button class="pri wide" type="submit" data-t="wGo"></button>
+      </form>
+      <details class="rules" open>
+        <summary data-t="wRules"></summary>
+        <ul><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li><li data-t="r5"></li></ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="screen" id="home" hidden>
+    <div class="wrap">
+      <h1 id="hello"></h1>
+      <p class="meta"><span id="streak"></span><span class="dot">·</span><span id="total"></span></p>
+      <nav class="menu">
+        <button class="tile main" data-go="free" type="button"><b data-t="free"></b><span id="subFree"></span></button>
+        <button class="tile" data-go="daily" type="button"><b data-t="daily"></b><span id="subDaily"></span></button>
+        <button class="tile" data-go="levels" type="button"><b data-t="adv"></b><span id="subAdv"></span></button>
+        <button class="tile" data-go="ranks" type="button"><b data-t="ranks"></b><span id="subRanks"></span></button>
+        <button class="tile" data-go="trophies" type="button"><b data-t="trophies"></b><span id="subTro"></span></button>
+        <button class="tile" data-go="themes" type="button"><b data-t="themes"></b><span id="subTh"></span></button>
+        <button class="tile" data-go="carnet" type="button"><b data-t="carnet"></b><span id="subCarnet"></span></button>
+      </nav>
+    </div>
+  </section>
+
+  <section class="screen" id="play" hidden>
+    <div class="wrap">
+      <div class="bar"><button class="back" data-go="home" type="button" data-t="menu"></button><b id="modeName"></b></div>
+      <div class="scores">
+        <div class="sc"><span data-t="score"></span><b id="sc">0</b></div>
+        <div class="sc bestv" id="bestWrap"><span id="bestl"></span><b id="bs">0</b></div>
+      </div>
+      <div class="chips"><span id="place" class="chip place"></span><span id="goal" class="chip" hidden></span><span id="moves" class="chip" hidden></span><span id="combo" class="chip hot" hidden></span></div>
+      <div class="frame" id="frame"><div class="panel">
+        <canvas id="c" role="img"></canvas>
+        <div class="ov" id="ov"><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
+      </div></div>
+      <p class="how" data-t="how"></p>
+      <div class="adslot" data-t="adslot"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="levels" hidden>
+    <div class="wrap"><div class="bar"><button class="back" data-go="home" type="button" data-t="menu"></button><b data-t="adv"></b></div>
+      <div class="lvgrid" id="lvgrid"></div></div>
+  </section>
+
+  <section class="screen" id="trophies" hidden>
+    <div class="wrap"><div class="bar"><button class="back" data-go="home" type="button" data-t="menu"></button><b data-t="trophies"></b></div>
+      <ul class="list" id="trlist"></ul></div>
+  </section>
+
+  <section class="screen" id="themes" hidden>
+    <div class="wrap"><div class="bar"><button class="back" data-go="home" type="button" data-t="menu"></button><b data-t="themes"></b></div>
+      <div class="thlist" id="thlist"></div></div>
+  </section>
+
+  <section class="screen" id="carnet" hidden>
+    <div class="wrap"><div class="bar"><button class="back" data-go="home" type="button" data-t="menu"></button><b data-t="carnet"></b></div>
+      <p class="lead" data-t="carnetLead"></p>
+      <div class="stamps" id="stamps"></div></div>
+  </section>
+
+  <section class="screen" id="ranks" hidden>
+    <div class="wrap"><div class="bar"><button class="back" data-go="home" type="button" data-t="menu"></button><b data-t="ranks"></b></div>
+      <div class="tabs" role="group"><button type="button" id="rkDaily" data-t="rkDaily"></button><button type="button" id="rkAll" data-t="rkAll"></button></div>
+      <div id="rklist" class="rk"></div></div>
+  </section>
+</main>
+
+<details class="why">
+  <summary><span data-t="whySum"></span></summary>
+  <h2 data-t="whyT"></h2>
+  <svg width="0" height="0" class="defs" aria-hidden="true"><defs><g id="stitch"><rect x="4" y="4" width="36" height="36" rx="8" fill="currentColor"/><path d="M22 10 34 22 22 34 10 22z" fill="none" stroke="#fff8eb" stroke-width="2.4" stroke-dasharray="3 2.4"/><circle cx="22" cy="22" r="2.6" fill="#fff8eb"/></g></defs></svg>
+  <div class="promises">
+    <div class="p"><svg viewBox="0 0 44 44" style="color:#d7263d" aria-hidden="true"><use href="#stitch"/></svg><h3 data-t="p1t"></h3><p data-t="p1b"></p></div>
+    <div class="p"><svg viewBox="0 0 44 44" style="color:#f5a623" aria-hidden="true"><use href="#stitch"/></svg><h3 data-t="p2t"></h3><p data-t="p2b"></p></div>
+    <div class="p"><svg viewBox="0 0 44 44" style="color:#17a398" aria-hidden="true"><use href="#stitch"/></svg><h3 data-t="p3t"></h3><p data-t="p3b"></p></div>
+    <div class="p"><svg viewBox="0 0 44 44" style="color:#4a67e0" aria-hidden="true"><use href="#stitch"/></svg><h3 data-t="p4t"></h3><p data-t="p4b"></p></div>
+  </div>
+  <div class="credits"><h3 data-t="credT"></h3><p data-t="credLead"></p><ul id="credits"></ul></div>
+  <p class="note" data-t="note"></p>
+</details>
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/online.js"></script>
+<script src="js/share.js"></script>
+<script src="js/trophies.js"></script>
+<script src="js/places.js"></script>
+<script src="js/game.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
