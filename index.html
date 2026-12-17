@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes jeux</title>
+<meta name="description" content="Trois jeux rétro jouables dans le navigateur : Brick Game, Rétro Arcade et Yog'm Blocks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;800;900&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff4d6; --ink: #1f1a0e; --soft: #6b5d3d; --card: #ffffff; --line: #f0d48a;
+    --a: #ffc83a; --b: #56acd6; --c: #e8572f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15202b; --ink: #f3efe2; --soft: #a9b6c3; --card: #1f2d3b; --line: #2c3d4f; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 Nunito, system-ui, sans-serif;
+  }
+  main { max-width: 1040px; margin: auto; padding: clamp(28px, 6vw, 72px) 16px 48px; }
+  .tag { font: 22px VT323, monospace; letter-spacing: .08em; color: var(--c); margin: 0; }
+  h1 { font-size: clamp(36px, 7vw, 64px); line-height: 1; margin: 6px 0 12px; font-weight: 900; }
+  .lead { margin: 0 0 36px; max-width: 56ch; color: var(--soft); font-size: 18px; }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  a.game {
+    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+    background: var(--card); border: 2px solid var(--line); border-radius: 22px; overflow: hidden;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  a.game:hover, a.game:focus-visible { transform: translateY(-4px); box-shadow: 0 16px 30px -14px #0006; outline: none; }
+  .art {
+    aspect-ratio: 16 / 9; display: grid; place-items: center;
+    font: 64px VT323, monospace; color: #1b2214; letter-spacing: .05em;
+  }
+  .brick .art { background: repeating-linear-gradient(0deg, #9fae86 0 6px, #93a37a 6px 12px); }
+  .arcade .art { background: radial-gradient(circle at 30% 30%, #ff8a5c, #e8572f 55%, #9c2f12); color: #fff4d6; }
+  .yogm .art { background: conic-gradient(from 45deg, #56acd6, #7ccbea, #ffc83a, #56acd6); }
+  .body { padding: 18px 20px 22px; }
+  h2 { margin: 0 0 6px; font-size: 22px; font-weight: 900; }
+  .body p { margin: 0 0 14px; color: var(--soft); }
+  .play {
+    display: inline-block; font-weight: 800; padding: 8px 18px; border-radius: 999px;
+    background: var(--ink); color: var(--bg);
+  }
+  footer { margin-top: 44px; color: var(--soft); font-size: 14px; }
+  @media (prefers-reduced-motion: reduce) { a.game { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="tag">▶ INSERT COIN</p>
+  <h1>Mes jeux</h1>
+  <p class="lead">Trois jeux rétro à jouer directement dans le navigateur, sur ordinateur ou sur téléphone. Aucun téléchargement, aucune inscription.</p>
+
+  <div class="grid">
+    <a class="game brick" href="brick-game/">
+      <div class="art">9999 in 1</div>
+      <div class="body">
+        <h2>Brick Game rétro</h2>
+        <p>La petite console LCD des marchés : blocs qui tombent, tanks, course, serpent et tir sur briques.</p>
+        <span class="play">Jouer</span>
+      </div>
+    </a>
+    <a class="game arcade" href="retro-arcade/">
+      <div class="art">10 JEUX</div>
+      <div class="body">
+        <h2>Rétro Arcade</h2>
+        <p>Les jeux de nos vieux téléphones à touches : dix jeux dont F1, mini-foot, serpent, Sokoban, invasion spatiale et mancala.</p>
+        <span class="play">Jouer</span>
+      </div>
+    </a>
+    <a class="game yogm" href="yogm-blocks/">
+      <div class="art">BLOCKS</div>
+      <div class="body">
+        <h2>Yog'm Blocks</h2>
+        <p>Puzzle de blocs sur grille 8×8 aux motifs camerounais (toghu, ndop) : défi du jour, aventure de 30 niveaux et trophées.</p>
+        <span class="play">Jouer</span>
+      </div>
+    </a>
+  </div>
+
+  <footer>Les meilleurs scores sont gardés dans votre navigateur.</footer>
+</main>
+</body>
+</html>
