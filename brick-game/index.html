@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Brick Game rétro</title>
 <meta name="claude:search" content="Une console Brick Game rétro jouable dans le navigateur, dessinée comme la petite console LCD bleue 9999 en 1 des vendeurs de jouets. Cinq jeux : blocs qui tombent, bataille de tanks, course de voitures, serpent et tir sur briques, au doigt ou au clavier. Écran LCD à gros pixels sur fond jaune d'étal de jouets, records gardés dans le navigateur.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +22,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 button:focus-visible{outline:3px solid #0d4f73;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><style>/* ===== Mode plein écran mobile (voir ../plein-ecran.js) ===== */
+html.fs header.band{display:none}
+html.fs main.band{padding:calc(6px + env(safe-area-inset-top)) 6px 24px}
+html.fs .stage{min-height:100svh}
+html.fs .dev{min-height:calc(100svh - 12px - env(safe-area-inset-top));display:flex;flex-direction:column}
+html.fs .pad{flex:1}
+html.fs .fs-btn{width:32px;height:32px;font-size:16px;opacity:.6}
+</style>
+</head><body>
 
 <style>
 header{max-width:1240px;margin:auto;padding-bottom:0!important}
@@ -290,4 +302,5 @@ function fit(){/* mesurer l'écran AVANT d'élargir la console : sinon le mobile
 fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
 }
 </script>
+<script src="../plein-ecran.js" data-zone="#dev" defer></script>
 </body></html>

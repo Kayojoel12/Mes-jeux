@@ -119,7 +119,14 @@
     if (!w) return;
     dpr = Math.min(window.devicePixelRatio || 1, 3);
     G.w = w; G.pad = Math.round(w * .035); G.cell = (w - 2 * G.pad) / 8; G.bx = G.pad; G.by = G.pad;
-    G.ty = G.by + 8 * G.cell + G.pad * .6; G.th = Math.max(G.cell * 2.9, 110); G.h = G.ty + G.th;
+    G.ty = G.by + 8 * G.cell + G.pad * .6; G.th = Math.max(G.cell * 2.9, 110);
+    if (document.documentElement.classList.contains('fs')) {
+      /* plein écran : la zone des pièces prend la hauteur restante de l'écran */
+      const top = cv.getBoundingClientRect().top + window.scrollY, vh = (window.visualViewport && window.visualViewport.height) || innerHeight;
+      const room = vh - top - 22 - G.ty;
+      G.th = Math.max(G.th, Math.min(room, G.cell * 7));
+    }
+    G.h = G.ty + G.th;
     G.sw = w / 3; G.tc = Math.min(G.cell * .55, G.sw * .82 / 5, G.th * .8 / 5);
     cv.style.height = G.h + 'px'; cv.width = Math.round(w * dpr); cv.height = Math.round(G.h * dpr);
     draw();
@@ -216,6 +223,7 @@
   cv.addEventListener('pointerup', () => { if (!drag) return; const d = drag; drag = null; if (d.ok) commit(d.i, d.r, d.c); else req(); });
   cv.addEventListener('pointercancel', () => { drag = null; req(); });
   const ro = new ResizeObserver(layout); ro.observe(cv.parentElement);
+  addEventListener('resize', layout); /* entrée / sortie du plein écran */
 
   /* ---------- sound: short balafon-like notes ---------- */
   function audio() { if (ac || !YB.load('sound', true)) return; try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } }
