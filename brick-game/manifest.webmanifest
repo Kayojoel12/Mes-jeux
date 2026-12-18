@@ -1,0 +1,22 @@
+{
+  "name": "Brick Game rétro",
+  "short_name": "Brick Game",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "portrait",
+  "background_color": "#1a2431",
+  "theme_color": "#56acd6",
+  "icons": [
+    {
+      "src": "../icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

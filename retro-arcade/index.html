@@ -2,7 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Rétro Arcade</title>
 <meta name="claude:search" content="Site de jeux rétro inspiré des téléphones à touches : on s'inscrit avec son nom et son âge puis on joue à dix jeux. Course de F1, mini football, serpent, Sokoban, invasion spatiale, blocs, casse-briques, chute libre, mancala et tennis, avec graphismes détaillés et musiques originales générées. Boîtier de téléphone avec pavé de touches tactiles, records sauvegardés par joueur.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +25,16 @@ h1,h2,h3,.ttl{font-family:"Chakra Petch",sans-serif;line-height:1.05;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 .view{display:none}.view.on{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>/* ===== Mode plein écran mobile (voir ../plein-ecran.js) ===== */
+html.fs body:has(#vPlay.on) .top{display:none}
+html.fs .play{padding:0}
+html.fs .phone{--sw:min(calc(100vw - 36px),calc((100dvh - 300px)*.75));width:100vw;min-height:100dvh;border-radius:0;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 18px calc(12px + env(safe-area-inset-bottom))}
+html.fs .scr{margin:0 auto}
+html.fs .hud{padding-right:38px}
+html.fs .pad{flex:1;grid-auto-rows:1fr}
+html.fs .key{min-height:52px;height:100%}
+html.fs .fs-btn{width:32px;height:32px;font-size:16px;opacity:.6}
 </style>
 </head>
 <body>
@@ -642,5 +656,6 @@ if(ME()){$('wAv').textContent=DB.cur[0].toUpperCase();$('wAv').style.background=
 else show('reg');
 }
 </script>
+<script src="../plein-ecran.js" data-zone=".phone" defer></script>
 </body>
 </html>
